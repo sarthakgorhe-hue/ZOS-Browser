@@ -1,0 +1,15 @@
+# Local build and user-specific files
+tests/Check.exe
+*.pdb
+*.user
+*.suo
+.vs/
+bin/
+obj/
+*.cer
+*.pem
+*.key
+*.pfx
+*.zip
+.env
+zowe.config*.json

@@ -1,0 +1,42 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+ <Style TargetType="Window"><Setter Property="FontFamily" Value="Segoe UI"/><Setter Property="FontSize" Value="14"/><Setter Property="Foreground" Value="#142943"/><Setter Property="Background" Value="#F5F8FC"/><Setter Property="TextOptions.TextFormattingMode" Value="Display"/><Setter Property="UseLayoutRounding" Value="True"/></Style>
+ <Style TargetType="Button">
+  <Setter Property="Foreground" Value="#213D5F"/><Setter Property="Background" Value="White"/><Setter Property="BorderBrush" Value="#D6E0ED"/><Setter Property="BorderThickness" Value="1"/><Setter Property="FontWeight" Value="SemiBold"/><Setter Property="Cursor" Value="Hand"/><Setter Property="Padding" Value="14,8"/><Setter Property="MinHeight" Value="35"/>
+  <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="Button">
+    <Border x:Name="Box" CornerRadius="6" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" Padding="{TemplateBinding Padding}">
+     <ContentPresenter HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="Center" RecognizesAccessKey="True"/>
+    </Border>
+    <ControlTemplate.Triggers>
+      <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Box" Property="Background" Value="#DDEBFF"/><Setter Property="Foreground" Value="#154BBC"/></Trigger>
+      <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="Box" Property="BorderBrush" Value="#4699FA"/></Trigger>
+      <Trigger Property="IsPressed" Value="True"><Setter TargetName="Box" Property="Background" Value="#C3D9FF"/></Trigger>
+      <Trigger Property="IsEnabled" Value="False"><Setter Property="Opacity" Value="0.43"/></Trigger>
+    </ControlTemplate.Triggers>
+  </ControlTemplate></Setter.Value></Setter>
+ </Style>
+ <Style x:Key="Primary" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}"><Setter Property="Background" Value="#2259CC"/><Setter Property="BorderBrush" Value="#2259CC"/><Setter Property="Foreground" Value="White"/></Style>
+ <Style x:Key="Side" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}"><Setter Property="Background" Value="Transparent"/><Setter Property="BorderBrush" Value="Transparent"/><Setter Property="Foreground" Value="#E0EAFB"/><Setter Property="HorizontalContentAlignment" Value="Left"/><Setter Property="Padding" Value="10,9"/></Style>
+ <Style x:Key="Caption" TargetType="TextBlock"><Setter Property="FontSize" Value="12"/><Setter Property="FontWeight" Value="SemiBold"/><Setter Property="Foreground" Value="#576E89"/><Setter Property="Margin" Value="0,0,0,6"/></Style>
+ <Style x:Key="LabelSide" TargetType="TextBlock" BasedOn="{StaticResource Caption}"><Setter Property="Foreground" Value="#93ADC8"/><Setter Property="FontSize" Value="11"/><Setter Property="Margin" Value="10,24,0,9"/></Style>
+ <Style x:Key="Input" TargetType="Control">
+   <Setter Property="FontSize" Value="15"/><Setter Property="Padding" Value="9,7"/><Setter Property="VerticalContentAlignment" Value="Center"/><Setter Property="Background" Value="White"/><Setter Property="Foreground" Value="#14314E"/><Setter Property="BorderBrush" Value="#C9D6E6"/><Setter Property="BorderThickness" Value="1"/>
+   <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="Control"><Border x:Name="Edge" CornerRadius="6" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}"><ScrollViewer x:Name="PART_ContentHost" Focusable="False"/></Border><ControlTemplate.Triggers><Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="Edge" Property="BorderBrush" Value="#2763ED"/></Trigger></ControlTemplate.Triggers></ControlTemplate></Setter.Value></Setter>
+ </Style>
+ <Style TargetType="TextBox" BasedOn="{StaticResource Input}"/>
+ <Style TargetType="PasswordBox" BasedOn="{StaticResource Input}"/>
+ <Style TargetType="DataGridColumnHeader">
+  <Setter Property="Height" Value="38"/><Setter Property="Padding" Value="13,0,0,0"/><Setter Property="Background" Value="#EEF3FA"/><Setter Property="BorderThickness" Value="0"/><Setter Property="FontWeight" Value="SemiBold"/><Setter Property="Foreground" Value="#536A84"/><Setter Property="FontSize" Value="12"/><Setter Property="Cursor" Value="Hand"/>
+ </Style>
+ <Style TargetType="DataGridCell">
+  <Setter Property="BorderThickness" Value="0"/><Setter Property="Foreground" Value="#324B68"/><Setter Property="Background" Value="Transparent"/><Setter Property="Template"><Setter.Value><ControlTemplate TargetType="DataGridCell"><Border Padding="13,0,3,0" Background="{TemplateBinding Background}"><ContentPresenter VerticalAlignment="Center"/></Border></ControlTemplate></Setter.Value></Setter>
+  <Style.Triggers><Trigger Property="IsSelected" Value="True"><Setter Property="Background" Value="#E1EDFF"/><Setter Property="Foreground" Value="#1648AA"/></Trigger></Style.Triggers>
+ </Style>
+ <Style TargetType="DataGridRow"><Setter Property="Background" Value="White"/><Style.Triggers><Trigger Property="IsMouseOver" Value="True"><Setter Property="Background" Value="#F2F7FD"/></Trigger></Style.Triggers></Style>
+ <DrawingImage x:Key="Mark"><DrawingImage.Drawing><DrawingGroup>
+  <GeometryDrawing Brush="#4185FF" Geometry="M0,23 L19,14 38,23 38,28 19,37 0,28Z"/>
+  <GeometryDrawing Brush="#0E233F" Geometry="M0,19 L19,10 38,19 38,23 19,32 0,23Z"/>
+  <GeometryDrawing Brush="#44CAA9" Geometry="M0,15 L19,6 38,15 38,20 19,29 0,20Z"/>
+  <GeometryDrawing Brush="#0E233F" Geometry="M0,11 L19,2 38,11 38,15 19,24 0,15Z"/>
+  <GeometryDrawing Brush="#A3F2DF" Geometry="M0,9 L19,0 38,9 38,12 19,21 0,12Z"/>
+ </DrawingGroup></DrawingImage.Drawing></DrawingImage>
+</ResourceDictionary>

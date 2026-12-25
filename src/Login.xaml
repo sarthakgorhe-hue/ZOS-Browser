@@ -1,0 +1,48 @@
+<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" Title="ZOS Browser   •   Connect" Width="870" Height="685" MinWidth="760" MinHeight="540" WindowStartupLocation="CenterScreen" Background="White">
+<Grid Background="White">
+ <Grid.ColumnDefinitions><ColumnDefinition Width="0.87*"/><ColumnDefinition Width="1.13*"/></Grid.ColumnDefinitions>
+ <Border Padding="32,34"><Border.Background><LinearGradientBrush StartPoint="0,0" EndPoint="1,1"><GradientStop Color="#102B50"/><GradientStop Color="#0B1B30" Offset="1"/></LinearGradientBrush></Border.Background>
+ <Grid>
+  <StackPanel Orientation="Horizontal" VerticalAlignment="Top"><Image Width="32" Source="{StaticResource Mark}"/><TextBlock Text="ZOS Browser" FontWeight="SemiBold" Foreground="White" FontSize="22" Margin="12,0,0,0"/></StackPanel>
+  <StackPanel VerticalAlignment="Center" Margin="0,0,0,8">
+   <Viewbox Height="152" HorizontalAlignment="Left" Margin="0,0,0,20">
+    <Canvas Width="260" Height="160">
+     <Path Stroke="#285078" StrokeThickness="1.3" Data="M0,102 L120,159 252,95 M2,86 L120,143 252,79 M2,70 L120,127 252,63 M2,54 L120,111 252,47 M22,106 L132,52 235,102 M48,120 L160,66 210,91 M86,132 L196,78"/>
+     <Canvas Canvas.Top="62" Canvas.Left="47"><Path Fill="#225BBD" Data="M0,37 L77,74 155,37 155,53 77,90 0,53Z"/><Path Fill="#387BEE" Data="M0,37 L77,0 155,37 77,74Z"/><Path Fill="#153659" Data="M77,74 L155,37 155,53 77,90Z"/><Path Stroke="#A6F7E2" StrokeThickness="3" Data="M91,75 l4,-2 M100,71 l4,-2 M109,67 l4,-2"/></Canvas><Canvas Canvas.Top="32" Canvas.Left="47"><Path Fill="#217A96" Data="M0,37 L77,74 155,37 155,53 77,90 0,53Z"/><Path Fill="#289DC2" Data="M0,37 L77,0 155,37 77,74Z"/><Path Fill="#153659" Data="M77,74 L155,37 155,53 77,90Z"/><Path Stroke="#A6F7E2" StrokeThickness="3" Data="M91,75 l4,-2 M100,71 l4,-2 M109,67 l4,-2"/></Canvas><Canvas Canvas.Top="2" Canvas.Left="47"><Path Fill="#34BAAB" Data="M0,37 L77,74 155,37 155,53 77,90 0,53Z"/><Path Fill="#79E4CC" Data="M0,37 L77,0 155,37 77,74Z"/><Path Fill="#153659" Data="M77,74 L155,37 155,53 77,90Z"/><Path Stroke="#A6F7E2" StrokeThickness="3" Data="M91,75 l4,-2 M100,71 l4,-2 M109,67 l4,-2"/></Canvas>
+    </Canvas>
+   </Viewbox>
+   <TextBlock Text="Data set explorer" FontSize="28" Foreground="White" FontWeight="SemiBold"/>
+   <TextBlock Text="Browse libraries, inspect records and manage data sets on z/OS." Margin="0,10,0,0" TextWrapping="Wrap" LineHeight="23" FontSize="15" Foreground="#B5CAE4"/>
+  </StackPanel>
+  <TextBlock VerticalAlignment="Bottom" Foreground="#92AFCE" FontSize="12" Text="DESKTOP    /    VERSION 1.2.1"/>
+ </Grid></Border>
+ <ScrollViewer Grid.Column="1" VerticalScrollBarVisibility="Auto">
+ <StackPanel Margin="38,30,38,24">
+  <TextBlock Text="Connect to z/OS" FontSize="26" FontWeight="SemiBold"/>
+  <TextBlock Text="Use your z/OSMF HTTPS endpoint and mainframe ID." Foreground="#536A84" Margin="0,5,0,12" TextWrapping="Wrap"/>
+  <Grid Margin="0,0,0,12"><Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition/></Grid.ColumnDefinitions>
+   <Button Name="Lab" Content="IBM Z Xplore" ToolTip="Fill the lab host and HTTPS port. Clears password." Margin="0,0,6,0"/>
+   <Button Grid.Column="1" Name="Check" Content="Test connection" ToolTip="Check HTTPS and /zosmf/info without sending your ID or password." Margin="6,0,0,0"/>
+  </Grid>
+  <Grid><Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="92"/></Grid.ColumnDefinitions>
+   <StackPanel Margin="0,0,12,0"><TextBlock Text="Host name or IPv4 address" Style="{StaticResource Caption}"/><TextBox Name="Host" MaxLength="253" ToolTip="For example, zosmf.example.org"/></StackPanel>
+   <StackPanel Grid.Column="1"><TextBlock Text="HTTPS port" Style="{StaticResource Caption}"/><TextBox Name="Port" Text="443" MaxLength="5"/></StackPanel>
+  </Grid>
+  <Expander Name="Trust" Header="Verified IBM Z Xplore certificate (optional)" Visibility="Collapsed" Margin="0,10,0,0">
+    <StackPanel><TextBlock Text="Only enter a SHA-256 fingerprint confirmed independently by IBM. Leave blank for Windows trust." TextWrapping="Wrap" FontSize="12" Margin="0,5"/>
+    <TextBox Name="Fingerprint" FontFamily="Consolas" MaxLength="140" ToolTip="SHA-256 fingerprint verified with IBM Z Xplore"/></StackPanel>
+  </Expander>
+  <Grid Margin="0,14,0,0"><Grid.ColumnDefinitions><ColumnDefinition Width="0.8*"/><ColumnDefinition/></Grid.ColumnDefinitions>
+   <StackPanel Margin="0,0,12,0"><TextBlock Text="User ID" Style="{StaticResource Caption}"/><TextBox Name="User" MaxLength="8" CharacterCasing="Upper"/></StackPanel>
+   <StackPanel Grid.Column="1"><TextBlock Text="Password or passphrase" Style="{StaticResource Caption}"/><PasswordBox Name="Secret"/></StackPanel>
+  </Grid>
+  <TextBlock Text="Data set filter   /   optional" Style="{StaticResource Caption}" Margin="0,14,0,6"/>
+  <TextBox Name="Pattern" MaxLength="44" CharacterCasing="Upper" FontFamily="Consolas"/>
+  <TextBlock Text="Leave blank to browse USERID.**" Foreground="#586D85" Margin="0,5,0,0" FontSize="12"/>
+  <CheckBox Name="Safe" Content="Read-only session" IsChecked="True" FontWeight="SemiBold" Margin="0,18,0,0" VerticalContentAlignment="Center"/>
+  <TextBlock Name="Hint" Text="Your password stays in memory for this session." TextWrapping="Wrap" Foreground="#586D85" Margin="0,5,0,15" FontSize="12"/>
+  <Button Name="Connect" Content="Connect" Style="{StaticResource Primary}" IsDefault="True" Height="41"/>
+  <Button Name="Demo" Content="Explore offline demo" Margin="0,10,0,0" Height="41"/>
+ </StackPanel></ScrollViewer>
+</Grid>
+</Window>
